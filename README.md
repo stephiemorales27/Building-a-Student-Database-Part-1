@@ -1,42 +1,30 @@
 # Building-a-Student-Database-Part-1
 
-A Bash script that reads data from CSV files and loads it into a PostgreSQL database of students, majors and courses. Built as part of the freeCodeCamp **Relational Databases** certification.
+## Overview
 
-## What it does
+This project shows how I automate loading data into a relational database. I wrote a Bash script that reads student and course information from CSV files and inserts it into a PostgreSQL database, linking students, majors and courses through related tables.
 
-- Clears the tables before each run (`TRUNCATE`), so the script can be executed many times without duplicating data.
-- Reads `courses.csv` and inserts each major and course, avoiding duplicates.
-- Links majors and courses in the `majors_courses` table.
-- Reads `students.csv` and inserts each student with their major and GPA (missing values are stored as `NULL`).
-- Prints a message for every successful insert.
+**Skills demonstrated:** Bash scripting, PostgreSQL, working with CSV data, relational database design (foreign keys), and automating repetitive data tasks.
 
-## Database structure
-
-| Table | Description |
-|---|---|
-| `majors` | Major names with their `major_id` |
-| `courses` | Course names with their `course_id` |
-| `majors_courses` | Relationship between majors and courses (many-to-many) |
-| `students` | Students with `first_name`, `last_name`, `major_id` and `gpa` |
+It is part of the freeCodeCamp Relational Databases certification.
 
 ## Files
 
-- `insert_data.sh` – Bash script that loads the data
-- `courses.csv` – Majors and courses data
-- `students.csv` – Students data
-- `students.sql` – Database dump to restore the structure and data
+- `insert_data.sh`: Bash script that reads the CSV files and inserts the data into the database.
+- `courses.csv`: majors and courses to load.
+- `students.csv`: students (name, major and GPA) to load.
 
-## Requirements
+## How It Works
 
-- PostgreSQL
-- Bash
+1. The script connects to the `students` database using `psql`.
+2. It clears the tables so it can be run again without duplicating data.
+3. It reads `courses.csv` line by line and inserts each major and course, then links them in the `majors_courses` table.
+4. It reads `students.csv` and inserts each student with a reference to their major (students without a major are saved with an empty value).
+5. It prints a message for every record inserted, so the progress is easy to follow.
 
-## How to run
+## How to Run
 
-1. Restore the database from the dump:
-   ```bash
-   psql -U postgres < students.sql
-   ```
+1. Make sure PostgreSQL is running and the `students` database exists.
 2. Make the script executable:
    ```bash
    chmod +x insert_data.sh
@@ -46,7 +34,7 @@ A Bash script that reads data from CSV files and loads it into a PostgreSQL data
    ./insert_data.sh
    ```
 
-## Example output
+## Example Output
 
 ```
 TRUNCATE TABLE
@@ -56,9 +44,14 @@ Inserted into majors_courses, Database Administration : Data Structures and Algo
 Inserted into students, Rhea Kellems
 ```
 
-## What I learned
+## What I Learned
 
 - Running SQL queries from a Bash script with `psql -c`
 - Reading CSV files with `while IFS="," read`
-- Conditional logic in Bash (`if`, `-z`)
-- Handling relationships between tables with foreign keys 
+- Using conditions in Bash (`if`, `-z`) to handle missing data
+- Connecting tables with foreign keys (students → majors → courses)
+- Testing a script with small sample files before running it on the full data
+
+## Notes
+
+This project was completed as part of the freeCodeCamp Relational Databases curriculum. It contains no credentials or personal data.
